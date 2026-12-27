@@ -39,4 +39,6 @@ for (let i = 0; i < data.length; i++) {
 if (lineHasBytes) out.push(ok && depth === 0 ? "true" : "false");
 if (out.length) process.stdout.write(out.join("\n") + "\n");
 
-// One verdict per input line; bytes other than ()[]{} are ignored, empty line is balanced.
+// One verdict per input line: only ()[]{} count, every other byte is ignored,
+// closers must match in reverse order within the same line, and an empty line
+// is balanced. The stack resets at each newline.
