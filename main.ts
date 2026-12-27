@@ -38,3 +38,5 @@ for (let i = 0; i < data.length; i++) {
 }
 if (lineHasBytes) out.push(ok && depth === 0 ? "true" : "false");
 if (out.length) process.stdout.write(out.join("\n") + "\n");
+
+// One verdict per input line; bytes other than ()[]{} are ignored, empty line is balanced.
